@@ -1,0 +1,3 @@
+// Run: node serve.js   then open http://localhost:4600
+const http = require('http'), fs = require('fs'), path = require('path'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png' };
+http.createServer((q, s) => { let u; try { u = decodeURIComponent(q.url.split('?')[0]); } catch (e) { u = '/'; } if (u.endsWith('/')) u += 'index.html'; const f = path.join(__dirname, path.normalize(u)); if (!f.startsWith(__dirname + path.sep)) { s.writeHead(403); return s.end(); } fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); s.end(e ? 'Not found' : d); }); }).listen(4600, '127.0.0.1', () => console.log('http://localhost:4600'));

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Biryani, cooked on coals</title>
+<meta name="description" content="Demo website for a biryani restaurant. Turn the fire, set your table and pack your order.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0908">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Cpath d='M6 13h20c1 9-3 13-10 13S5 22 6 13z' fill='%23f7b21b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.js"}}</script>
+</head>
+<body class="wait">
+<canvas id="c" aria-hidden="true"></canvas><div class="edge" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div class="mark"><svg viewBox="0 0 120 110"><path d="M18 52h84"/><path d="M24 53c-6 30 6 48 36 48s42-18 36-48"/><path d="M17 62a8 8 0 1 0 5 12M103 62a8 8 0 1 1-5 12"/><path d="M44 40c-8-10 8-14 0-27"/><path d="M60 40c-9-12 9-18 0-34"/><path d="M76 40c-8-10 8-14 0-27"/></svg><span>Your Biryani</span></div></div>
+<header><a class="mark" href="#fire" aria-label="Your Biryani, back to the start"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M18 52h84"/><path d="M24 53c-6 30 6 48 36 48s42-18 36-48"/><path d="M17 62a8 8 0 1 0 5 12M103 62a8 8 0 1 1-5 12"/><path d="M44 40c-8-10 8-14 0-27"/><path d="M60 40c-9-12 9-18 0-34"/><path d="M76 40c-8-10 8-14 0-27"/></svg><span>Your Biryani</span></a>
+<nav aria-label="Main"><a href="#table">Your table</a><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#feast">Feasts</a><a href="#offers">Offers</a></nav><a class="bag" href="#box" id="bag"></a></header>
+<main>
+<section id="fire" data-s="ring" aria-label="The fire"><div class="side"><h1 id="fn"></h1><p id="ft" class="lead"></p><div class="row"><button class="btn" id="fadd"></button><a class="ln" href="#menu">See the menu</a></div></div><div class="foot"><div class="tabs" id="ftabs" role="group" aria-label="Choose a biryani"></div><div class="arr"><button data-step="-1" aria-label="Previous biryani">&#8592;</button><button data-step="1" aria-label="Next biryani">&#8594;</button></div></div></section>
+<section id="table" data-s="table"><div class="side wide"><h2>Set your table</h2><p class="lead" id="thint"></p><div class="list" id="tlist"></div><div class="row"><a class="btn" href="#box" id="tgo"></a></div></div></section>
+<section id="layers" data-s="layers"><div class="stick"><h2 class="vh">How dum biryani is made, layer by layer</h2><div class="foot col"><p class="lead" id="ltext" aria-live="polite"></p><div class="tabs" id="ltabs" role="group" aria-label="Steps"></div></div></div></section>
+<section id="menu" data-s="menu"><div class="stick"><h2 class="vh">Menu</h2><div class="book" id="book"><div class="page right" id="pr"></div><div class="flip"><div class="cover"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M18 52h84"/><path d="M24 53c-6 30 6 48 36 48s42-18 36-48"/><path d="M17 62a8 8 0 1 0 5 12M103 62a8 8 0 1 1-5 12"/><path d="M44 40c-8-10 8-14 0-27"/><path d="M60 40c-9-12 9-18 0-34"/><path d="M76 40c-8-10 8-14 0-27"/></svg><b>Your Biryani</b></div><div class="page left" id="pl"></div></div><div class="leaf" id="leaf"></div></div><div class="tabs mid" id="mtabs" role="group" aria-label="Menu chapters"></div></div></section>
+<section id="combos" data-s="combos"><h2>Whole meals</h2><div class="cards" id="cards"></div></section>
+<section id="feast" data-s="feast"><div class="side"><h2>Cooking for a crowd?</h2><p class="lead">Weddings, office lunches, temple days. One big pot feeds 25 people.</p><label class="rg" for="frange"><b id="fnum"></b> people</label><input type="range" id="frange" min="25" max="300" step="25"><div class="tabs" id="fdt" role="group" aria-label="Which biryani"></div><div class="sums" id="fsum"></div><button class="btn" id="fgo"></button></div></section>
+<section id="box" data-s="box"><form class="bill" id="bill" novalidate></form></section>
+<section id="offers" data-s="offers"><h2 class="vh">Offers</h2><div class="stamp" id="stamp" aria-hidden="true"></div><div class="foot"><div class="off"><p class="lead" id="otext"></p><div class="row"><button class="btn" id="oadd"></button><s id="oold"></s></div></div><div class="tabs" id="otabs" role="group" aria-label="Choose an offer"></div></div></section>
+<section id="last" data-s="end"><h2 class="vh">Your Biryani</h2><div class="foot"><p class="lead">Open every day, 11 in the morning to 1 at night.</p><a class="btn" href="#box">Order now</a><p class="fine">Demo website. The dishes, prices and offers are examples.</p></div></section>
+</main>
+<div id="say" role="status"></div>
+<noscript><p style="position:fixed;inset:0;z-index:99;background:#0c0908;padding:40px">This demo needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

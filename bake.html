@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#174a5c"><script type="importmap">{"imports":{"three":"./three.js"}}</script><script type="module">
+import * as THREE from 'three'; import { dish, studio, isPot } from './food.js';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.append(r.domElement);
+const s = new THREE.Scene(); s.environment = studio(r); const l = new THREE.DirectionalLight(0xfff0dc, 2.6); l.position.set(-4, 8, 4); l.castShadow = true; l.shadow.mapSize.set(4096, 4096); Object.assign(l.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); l.shadow.bias = -.0004; l.shadow.normalBias = .01; s.add(l);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .4 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
+// list = [[id, x, z, scale, y]], el = camera height angle, span = how many units wide
+window.bake = (list, w, h, el, span, cy = .5) => { r.setSize(w, h); const g = new THREE.Group(); list.forEach(([id, x = 0, z = 0, k = 1, y = 0]) => { const d = dish(id); d.position.set(x, y, z); d.scale.setScalar(k); g.add(d); }); s.add(g); const c = new THREE.PerspectiveCamera(24, w / h, .1, 100), d = span / 2 / Math.tan(12 * Math.PI / 180) / (w / h); c.position.set(0, cy + Math.sin(el) * d, Math.cos(el) * d); c.lookAt(0, cy, 0); r.render(s, c); s.remove(g); return r.domElement.toDataURL('image/png'); }; window.ok = 1;
+</script>
